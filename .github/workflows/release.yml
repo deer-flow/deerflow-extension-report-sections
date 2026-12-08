@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   verify:
-    uses: deer-flow/deer-flow-devops/.github/workflows/extension-reusable-ci.yml@bac4bc37906c5a78c26a34d2fad41d5cfc07591c
+    uses: deer-flow/deer-flow-devops/.github/workflows/extension-reusable-ci.yml@cdbf4270fc89e32e707be0a7f1d12f9acd95ee1f
     with:
       host_ref: v2.2.0
 
