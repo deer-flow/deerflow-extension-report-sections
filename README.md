@@ -18,11 +18,11 @@ own SQLite file — no host database or host-internal imports.
 
 ## Deployment
 
-After version 0.1.0 is published, install it using the DeerFlow extension manager.
+Install the published package using the DeerFlow extension manager.
 From `backend/`:
 
 ```sh
-uv run deerflow extensions install 'deerflow-extension-report-sections==0.1.0' --yes
+uv run deerflow extensions install 'deerflow-extension-report-sections==0.1.1' --yes
 ```
 
 Then set the deployment-owned `config` on the registered plugin entry before
