@@ -58,30 +58,16 @@ artifact.
 
 ## Tests
 
-The integration tests live in DeerFlow. From the root of this extension
-checkout, run the following in a POSIX shell with Git and uv installed. This
-stages your current source files, including uncommitted edits, in a temporary
-DeerFlow checkout matching the release used by CI.
+The integration suite lives in [`tests/`](tests/) and uses the DeerFlow host
+runtime. From this extension checkout, use a separate DeerFlow v2.2.0 checkout
+to provide the host dependencies:
 
 ```sh
-(
-  set -eu
-  extension_root="$PWD"
-  scratch="$(mktemp -d)"
-  trap 'rm -rf "$scratch"' EXIT
-  git clone --depth 1 --branch v2.2.0 https://github.com/bytedance/deer-flow.git "$scratch/host"
-
-  cd "$scratch/host"
-  package=examples/deerflow-extension-report-sections
-  git rm -rq -- "$package"
-  mkdir -p "$package"
-  cp -R "$extension_root/deerflow_extension_report_sections" "$package/"
-  cp "$extension_root/pyproject.toml" "$extension_root/README.md" "$package/"
-
-  uv sync --project backend --locked --group dev --python 3.12
-  uv run --project backend --no-sync python -m pytest backend/tests/test_report_sections_extension.py -q
-)
+git clone --depth 1 --branch v2.2.0 https://github.com/bytedance/deer-flow.git ../deer-flow-v2.2.0
+uv sync --project ../deer-flow-v2.2.0/backend --locked --group dev --python 3.12
+uv run --project ../deer-flow-v2.2.0/backend --no-sync python -m pytest tests -q
 ```
 
-The test suite exercises source code through the DeerFlow plugin loader.
-GitHub Actions also builds and installs the wheel to verify packaging.
+The tests load source from this extension checkout, including local edits.
+Reuse the host checkout for subsequent test runs. The shared CI workflow also
+checks wheel packaging and installed plugin registration.
