@@ -58,9 +58,16 @@ artifact.
 
 ## Tests
 
-The extension CI builds the wheel and runs the following integration suite
-from the DeerFlow checkout with this extension staged under `examples/`:
+The integration suite lives in [`tests/`](tests/) and uses the DeerFlow host
+runtime. From this extension checkout, use a separate DeerFlow v2.2.0 checkout
+to provide the host dependencies:
 
 ```sh
-uv run --project backend --no-sync python -m pytest backend/tests/test_report_sections_extension.py -q
+git clone --depth 1 --branch v2.2.0 https://github.com/bytedance/deer-flow.git ../deer-flow-v2.2.0
+uv sync --project ../deer-flow-v2.2.0/backend --locked --group dev --python 3.12
+uv run --project ../deer-flow-v2.2.0/backend --no-sync python -m pytest tests -q
 ```
+
+The tests load source from this extension checkout, including local edits.
+Reuse the host checkout for subsequent test runs. The shared CI workflow also
+checks wheel packaging and installed plugin registration.
