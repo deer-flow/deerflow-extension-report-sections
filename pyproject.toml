@@ -5,6 +5,7 @@ description = "Sectioned long-form report writing with assembled artifact delive
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["deerflow-extension-api>=0.2.8,<0.3"]
 
 [project.entry-points."deerflow.extensions"]
